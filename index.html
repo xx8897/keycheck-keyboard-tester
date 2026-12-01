@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>KeyCheck — 鍵盤清潔與按鍵診斷測試台</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">⌨️</div>
+        <div>
+          <h1>KeyCheck 鍵盤診斷測試台</h1>
+          <p class="subtitle">清潔後按鍵觸發、連擊 (Chatter) 與多鍵無衝 (NKRO) 即時檢測</p>
+        </div>
+      </div>
+
+      <div class="controls" role="toolbar" aria-label="測試台設定">
+        <label class="control-group">
+          <span class="control-label">鍵盤配置</span>
+          <select id="layout-select" aria-label="選擇鍵盤配置">
+            <option value="full">100% 全尺寸 (104 鍵)</option>
+            <option value="tkl" selected>80% TKL (87 鍵 / 右下 Fn・Menu)</option>
+            <option value="75">75% 緊湊 (84 鍵 / 右下含 Fn)</option>
+            <option value="60">60% 緊湊 (61 鍵)</option>
+          </select>
+        </label>
+
+        <label class="toggle-chip" title="攔截 Tab、Space、F1~F12 等瀏覽器預設快捷鍵，避免測試時跳轉或重整">
+          <input type="checkbox" id="prevent-default-toggle" checked>
+          <span>鎖定瀏覽器快捷鍵</span>
+        </label>
+
+        <label class="toggle-chip" title="按下按鍵時播放微弱的機械軸模擬音效">
+          <input type="checkbox" id="sound-toggle">
+          <span>按鍵音效</span>
+        </label>
+
+        <button type="button" id="reset-btn" class="btn-secondary">
+          <span aria-hidden="true">↺</span> 重置測試
+        </button>
+      </div>
+    </header>
+
+    <section class="stats-grid" aria-label="即時測試統計">
+      <div class="stat-card">
+        <span class="stat-label">測試完成度</span>
+        <div class="stat-value-row">
+          <strong id="tested-count">0</strong>
+          <span class="stat-total">/ <span id="total-count">104</span> 鍵</span>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div id="tested-progress" class="progress-fill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <span class="stat-label">目前同時按下 (KRO)</span>
+        <div class="stat-value-row">
+          <strong id="active-kro">0</strong>
+          <span class="stat-total">最高紀錄：<span id="max-kro">0</span> 鍵</span>
+        </div>
+      </div>
+
+      <div class="stat-card" id="chatter-card">
+        <span class="stat-label">疑似連擊 / 異常 (&lt; 60ms)</span>
+        <div class="stat-value-row">
+          <strong id="chatter-count">0</strong>
+          <span class="stat-total" id="chatter-status">目前正常</span>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <span class="stat-label">最後觸發按鍵</span>
+        <div class="stat-value-row">
+          <strong id="last-key-label">—</strong>
+          <span class="stat-total" id="last-key-code">等待輸入…</span>
+        </div>
+      </div>
+    </section>
+
+    <main class="workspace">
+      <section class="keyboard-panel" aria-label="視覺化鍵盤測試區">
+        <div class="legend" aria-label="按鍵狀態圖例">
+          <span class="legend-item"><span class="legend-swatch swatch-untested" aria-hidden="true"></span> 未測試</span>
+          <span class="legend-item"><span class="legend-swatch swatch-active" aria-hidden="true">⚡</span> 正在按下</span>
+          <span class="legend-item"><span class="legend-swatch swatch-tested" aria-hidden="true">✓</span> 已通過觸發</span>
+          <span class="legend-item"><span class="legend-swatch swatch-chatter" aria-hidden="true">!</span> 疑似連擊 (&lt; 60ms)</span>
+        </div>
+
+        <div class="keyboard-scroll">
+          <div id="keyboard-container" class="keyboard-board layout-full" role="region" aria-label="鍵盤按鍵分佈圖"></div>
+        </div>
+
+        <p class="hardware-note">
+          <strong>清潔檢測小提示：</strong>
+          請依序按壓每顆按鍵；若某顆按鍵按下去沒有變為「<span aria-hidden="true">✓</span> 已通過」，代表該軸體或焊點可能無反應。
+          注意：筆電的 <code>Fn</code> 鍵由硬體層處理，<code>Win/Meta</code> 與系統快捷鍵（如 <code>Ctrl+W</code>、<code>Alt+Tab</code>）受瀏覽器安全限制可能觸發系統功能。<code>PrintScreen</code> 部分瀏覽器僅會在放開時偵測。
+        </p>
+      </section>
+
+      <aside class="diagnostics-panel" aria-label="詳細診斷與事件日誌">
+        <div class="panel-box">
+          <div class="panel-header">
+            <h2>連擊與異常警告</h2>
+            <span class="badge" id="chatter-badge">0</span>
+          </div>
+          <ul id="chatter-list" class="chatter-list">
+            <li class="empty-hint">尚未偵測到按鍵連擊（間隔 &lt; 60ms）。若清潔後水氣未乾或有微塵卡住彈片，快速單擊可能會出現異常連擊。</li>
+          </ul>
+        </div>
+
+        <div class="panel-box">
+          <div class="panel-header">
+            <h2>即時事件紀錄</h2>
+            <button type="button" id="clear-log-btn" class="btn-ghost">清除日誌</button>
+          </div>
+          <div class="log-table-wrap">
+            <table class="log-table">
+              <thead>
+                <tr>
+                  <th>Code</th>
+                  <th>Key</th>
+                  <th>按壓時長</th>
+                  <th>連擊間隔</th>
+                </tr>
+              </thead>
+              <tbody id="event-log-body">
+                <tr>
+                  <td colspan="4" class="empty-hint">請直接按下鍵盤任意鍵開始測試…</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

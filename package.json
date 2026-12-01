@@ -1,0 +1,15 @@
+{
+  "name": "keycheck-keyboard-tester",
+  "version": "1.0.0",
+  "description": "Zero-dependency web-based keyboard tester for post-cleaning diagnostics, chattering detection, and NKRO testing.",
+  "type": "module",
+  "author": "xx8897",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xx8897/keycheck-keyboard-tester.git"
+  },
+  "scripts": {
+    "check": "node --check app.js && node --check keyboard-layouts.js"
+  }
+}
