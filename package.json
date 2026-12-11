@@ -10,6 +10,6 @@
     "url": "https://github.com/xx8897/keycheck-keyboard-tester.git"
   },
   "scripts": {
-    "check": "node --check app.js && node --check keyboard-layouts.js"
+    "check": "node --check app.js && node --check keyboard-layouts.js && node --check guide.js"
   }
 }

@@ -218,6 +218,17 @@ h1 {
   border-color: var(--accent);
 }
 
+.nav-guide-link {
+  text-decoration: none;
+  color: var(--accent);
+  border-color: color-mix(in oklab, var(--accent) 45%, var(--border));
+  background: color-mix(in oklab, var(--accent) 10%, var(--bg-elevated));
+}
+
+.nav-guide-link:hover {
+  background: color-mix(in oklab, var(--accent) 18%, var(--bg-elevated));
+}
+
 .btn-ghost {
   background: transparent;
   color: var(--text-muted);
