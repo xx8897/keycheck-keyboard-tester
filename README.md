@@ -4,6 +4,11 @@
 
 零依賴、開箱即用的現代化網頁鍵盤測試工具，專為**鍵盤清潔後故障排查**、**機械軸連擊 (Chatter) 偵測**與 **多鍵無衝 (NKRO)** 測試設計。
 
+## 🌐 線上體驗 (Vercel)
+
+- **按鍵診斷測試台**：https://keycheck-keyboard-tester.vercel.app/
+- **鍵盤設計風格與配列圖鑑**：https://keycheck-keyboard-tester.vercel.app/guide.html
+
 ## ✨ 核心功能
 
 - **多配置視覺化鍵盤**：支援 **80% TKL（87 鍵 / 右下含 Fn・Menu）**、**100% 全尺寸（104 鍵）**、**75% 緊湊（84 鍵）** 與 **60% 緊湊（61 鍵）**。
