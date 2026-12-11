@@ -1,13 +1,14 @@
 # KeyCheck — 鍵盤清潔與按鍵診斷測試台
 
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](./LICENSE)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Vercel-000000?logo=vercel)](https://keycheck-keyboard-tester.vercel.app/)
 
-零依賴、開箱即用的現代化網頁鍵盤測試工具，專為**鍵盤清潔後故障排查**、**機械軸連擊 (Chatter) 偵測**與 **多鍵無衝 (NKRO)** 測試設計。
+零依賴、開箱即用的現代化網頁鍵盤測試工具，專為**鍵盤清潔後故障排查**、**機械軸連擊 (Chatter) 偵測**、**多鍵無衝 (NKRO)** 測試，以及 **鍵盤配列與外觀設計挑選**設計。
 
-## 🌐 線上體驗 (Vercel)
+## 🌐 線上體驗（直接點擊開啟）
 
-- **按鍵診斷測試台**：https://keycheck-keyboard-tester.vercel.app/
-- **鍵盤設計風格與配列圖鑑**：https://keycheck-keyboard-tester.vercel.app/guide.html
+- 👉 **[按鍵診斷測試台（KeyCheck Tester）](https://keycheck-keyboard-tester.vercel.app/)**
+- 👉 **[鍵盤設計風格與配列圖鑑（Layout & Style Guide）](https://keycheck-keyboard-tester.vercel.app/guide.html)**
 
 ## ✨ 核心功能
 

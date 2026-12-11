@@ -1,6 +1,6 @@
 {
   "name": "keycheck-keyboard-tester",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Zero-dependency web-based keyboard tester for post-cleaning diagnostics, chattering detection, and NKRO testing.",
   "type": "module",
   "author": "xx8897",
