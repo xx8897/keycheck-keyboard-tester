@@ -9,8 +9,8 @@ const LAYOUTS = {
     id: '60',
     label: '60% (61鍵)',
     badge: '60% ・ 61 鍵',
-    keys: '61 鍵',
-    widthPct: '約 29 cm（省下 35% 寬度）',
+    keys: '61\u00a0鍵',
+    widthPct: '約 29\u00a0cm（省下 35% 寬度）',
     hasFRow: false,
     hasArrow: false,
     hasNumpad: false,
@@ -23,8 +23,8 @@ const LAYOUTS = {
     id: '65',
     label: '65% (68鍵)',
     badge: '65% ・ 68 鍵',
-    keys: '68 鍵',
-    widthPct: '約 31 cm（省下 30% 寬度）',
+    keys: '68\u00a0鍵',
+    widthPct: '約 31\u00a0cm（省下 30% 寬度）',
     hasFRow: false,
     hasArrow: true,
     hasNumpad: false,
@@ -37,8 +37,8 @@ const LAYOUTS = {
     id: '75',
     label: '75% (80鍵+旋鈕)',
     badge: '75% ・ 80 鍵 + 旋鈕',
-    keys: '80 鍵 + 旋鈕',
-    widthPct: '約 32.5 cm（省下 27% 寬度）',
+    keys: '80\u00a0鍵\u00a0+\u00a0旋鈕',
+    widthPct: '約 32.5\u00a0cm（省下 27% 寬度）',
     hasFRow: true,
     hasArrow: true,
     hasNumpad: false,
@@ -51,8 +51,8 @@ const LAYOUTS = {
     id: '80',
     label: '80% (87鍵 TKL)',
     badge: '80% TKL ・ 87 鍵',
-    keys: '87 鍵 (TKL)',
-    widthPct: '約 36 cm（省下 20% 寬度）',
+    keys: '87\u00a0鍵 (TKL)',
+    widthPct: '約 36\u00a0cm（省下 20% 寬度）',
     hasFRow: true,
     hasArrow: true,
     hasNumpad: false,
@@ -65,8 +65,8 @@ const LAYOUTS = {
     id: '98',
     label: '98% (99鍵)',
     badge: '98% ・ 99 鍵',
-    keys: '99 鍵',
-    widthPct: '約 38.5 cm（比傳統全尺寸窄 6 cm）',
+    keys: '99\u00a0鍵',
+    widthPct: '約 38.5\u00a0cm（比傳統全尺寸窄 6\u00a0cm）',
     hasFRow: true,
     hasArrow: true,
     hasNumpad: true,
@@ -79,8 +79,8 @@ const LAYOUTS = {
     id: '100',
     label: '100% (104鍵)',
     badge: '100% 全尺寸 ・ 104 鍵',
-    keys: '104 / 108 鍵',
-    widthPct: '約 44.5 cm（標準全尺寸）',
+    keys: '104\u00a0/\u00a0108\u00a0鍵',
+    widthPct: '約 44.5\u00a0cm（標準全尺寸）',
     hasFRow: true,
     hasArrow: true,
     hasNumpad: true,
@@ -639,7 +639,7 @@ function renderSpecAndTable() {
       const highlighted = item.id === currentLayout;
       return `
         <tr class="${highlighted ? 'is-highlighted' : ''}">
-          <td><strong>${item.label}</strong></td>
+          <th scope="row">${item.label}</th>
           <td>${item.keys}</td>
           <td class="${item.hasFRow ? 'status-yes' : 'status-no'}">${item.hasFRow ? '有（獨立一排）' : '無（Fn + 數字）'}</td>
           <td class="${item.hasArrow ? 'status-yes' : 'status-no'}">${item.hasArrow ? '有' : '無（Fn 組合）'}</td>
@@ -716,10 +716,22 @@ function initInteractions() {
     dom.dialog.close();
   });
 
-  dom.dialog.addEventListener('click', (event) => {
-    if (event.target === dom.dialog) {
-      dom.dialog.close();
-    }
+  if (!('closedBy' in HTMLDialogElement.prototype)) {
+    let pointerDownOnBackdrop = false;
+    dom.dialog.addEventListener('pointerdown', (event) => {
+      pointerDownOnBackdrop = event.target === dom.dialog;
+    });
+    dom.dialog.addEventListener('pointerup', (event) => {
+      if (pointerDownOnBackdrop && event.target === dom.dialog) {
+        dom.dialog.close();
+      }
+      pointerDownOnBackdrop = false;
+    });
+  }
+
+  dom.dialog.addEventListener('close', () => {
+    dom.dialogImg.removeAttribute('src');
+    dom.dialogImg.alt = '';
   });
 }
 

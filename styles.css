@@ -4,163 +4,17 @@
  * @canary: keycheck-keyboard-tester-xx8897-patent-protected
  */
 
-:root {
-  color-scheme: light dark;
-
-  --bg-page-light: #f3f5f8;
-  --bg-page-dark: #0e1116;
-  --bg-surface-light: #ffffff;
-  --bg-surface-dark: #161b22;
-  --bg-elevated-light: #eef2f6;
-  --bg-elevated-dark: #1f2630;
-  --border-light: #d0d7de;
-  --border-dark: #30363d;
-
-  --text-main-light: #1f2328;
-  --text-main-dark: #e6edf3;
-  --text-muted-light: #59636e;
-  --text-muted-dark: #8b949e;
-
-  --accent-light: #0969da;
-  --accent-dark: #58a6ff;
-  --success-light: #1a7f37;
-  --success-dark: #3fb950;
-  --warn-light: #9a6700;
-  --warn-dark: #f0b429;
-  --danger-light: #cf222e;
-  --danger-dark: #f85149;
-
-  --key-bg-light: #f6f8fa;
-  --key-bg-dark: #21262d;
-  --key-border-light: #b8c1cc;
-  --key-border-dark: #3b434d;
-  --key-shadow-light: #c8d1dc;
-  --key-shadow-dark: #090c10;
-
-  --bg-page: var(--bg-page-light);
-  --bg-surface: var(--bg-surface-light);
-  --bg-elevated: var(--bg-elevated-light);
-  --border: var(--border-light);
-  --text-main: var(--text-main-light);
-  --text-muted: var(--text-muted-light);
-  --accent: var(--accent-light);
-  --success: var(--success-light);
-  --warn: var(--warn-light);
-  --danger: var(--danger-light);
-  --key-bg: var(--key-bg-light);
-  --key-border: var(--key-border-light);
-  --key-shadow: var(--key-shadow-light);
-
-  --u: 44px;
-  --gap: 5px;
-  --radius-md: 10px;
-  --radius-key: 6px;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg-page: var(--bg-page-dark);
-    --bg-surface: var(--bg-surface-dark);
-    --bg-elevated: var(--bg-elevated-dark);
-    --border: var(--border-dark);
-    --text-main: var(--text-main-dark);
-    --text-muted: var(--text-muted-dark);
-    --accent: var(--accent-dark);
-    --success: var(--success-dark);
-    --warn: var(--warn-dark);
-    --danger: var(--danger-dark);
-    --key-bg: var(--key-bg-dark);
-    --key-border: var(--key-border-dark);
-    --key-shadow: var(--key-shadow-dark);
-  }
-}
-
-@supports (color: light-dark(white, black)) {
-  :root {
-    --bg-page: light-dark(var(--bg-page-light), var(--bg-page-dark));
-    --bg-surface: light-dark(var(--bg-surface-light), var(--bg-surface-dark));
-    --bg-elevated: light-dark(var(--bg-elevated-light), var(--bg-elevated-dark));
-    --border: light-dark(var(--border-light), var(--border-dark));
-    --text-main: light-dark(var(--text-main-light), var(--text-main-dark));
-    --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
-    --accent: light-dark(var(--accent-light), var(--accent-dark));
-    --success: light-dark(var(--success-light), var(--success-dark));
-    --warn: light-dark(var(--warn-light), var(--warn-dark));
-    --danger: light-dark(var(--danger-light), var(--danger-dark));
-    --key-bg: light-dark(var(--key-bg-light), var(--key-bg-dark));
-    --key-border: light-dark(var(--key-border-light), var(--key-border-dark));
-    --key-shadow: light-dark(var(--key-shadow-light), var(--key-shadow-dark));
-  }
-}
-
-:root {
-  accent-color: var(--accent);
-}
-
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  font-family: "Segoe UI", "Noto Sans TC", system-ui, -apple-system, sans-serif;
-  background-color: var(--bg-page);
-  color: var(--text-main);
-  line-height: 1.5;
-  -webkit-font-smoothing: antialiased;
-}
-
-.app-shell {
-  max-width: 1440px;
-  margin: 0 auto;
-  padding: 20px 24px 36px;
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-}
-
-/* Topbar */
-.topbar {
+/* Controls Bar（獨立下沉於對稱 Topbar 下方） */
+.controls-bar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 10px 14px;
   background: var(--bg-surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  padding: 14px 18px;
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.brand-badge {
-  width: 40px;
-  height: 40px;
-  border-radius: 9px;
-  background: color-mix(in oklab, var(--accent) 16%, var(--bg-elevated));
-  border: 1px solid color-mix(in oklab, var(--accent) 45%, var(--border));
-  display: grid;
-  place-items: center;
-  font-size: 20px;
-}
-
-h1 {
-  margin: 0;
-  font-size: 1.15rem;
-  font-weight: 700;
-}
-
-.subtitle {
-  margin: 2px 0 0;
-  font-size: 0.85rem;
-  color: var(--text-muted);
+  padding: 10px 16px;
 }
 
 .controls {
@@ -168,6 +22,7 @@ h1 {
   flex-wrap: wrap;
   align-items: center;
   gap: 10px;
+  inline-size: 100%;
 }
 
 .control-group {
@@ -178,12 +33,18 @@ h1 {
   color: var(--text-muted);
 }
 
+.control-label {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
 .control-group select {
   background: var(--bg-elevated);
   color: var(--text-main);
   border: 1px solid var(--border);
   border-radius: 6px;
   padding: 6px 10px;
+  font-family: inherit;
   font-size: 0.85rem;
   cursor: pointer;
 }
@@ -199,6 +60,7 @@ h1 {
   font-size: 0.85rem;
   cursor: pointer;
   user-select: none;
+  white-space: nowrap;
 }
 
 .btn-secondary,
@@ -209,10 +71,13 @@ h1 {
   cursor: pointer;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
+  white-space: nowrap;
 }
 
 .btn-secondary {
+  margin-inline-start: auto;
   background: var(--bg-elevated);
   color: var(--text-main);
   border: 1px solid var(--border);
@@ -222,17 +87,7 @@ h1 {
 
 .btn-secondary:hover {
   border-color: var(--accent);
-}
-
-.nav-guide-link {
-  text-decoration: none;
-  color: var(--accent);
-  border-color: color-mix(in oklab, var(--accent) 45%, var(--border));
-  background: color-mix(in oklab, var(--accent) 10%, var(--bg-elevated));
-}
-
-.nav-guide-link:hover {
-  background: color-mix(in oklab, var(--accent) 18%, var(--bg-elevated));
+  background: var(--accent-soft);
 }
 
 .btn-ghost {
@@ -250,7 +105,7 @@ h1 {
 /* Stats Grid */
 .stats-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
 }
 
@@ -261,7 +116,9 @@ h1 {
   padding: 12px 16px;
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   gap: 6px;
+  min-inline-size: 0;
 }
 
 .stat-card.has-warning {
@@ -276,12 +133,14 @@ h1 {
 
 .stat-value-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
-  gap: 8px;
+  gap: 4px 8px;
 }
 
 .stat-value-row strong {
   font-size: 1.5rem;
+  line-height: 1.2;
   font-variant-numeric: tabular-nums;
 }
 
@@ -289,6 +148,11 @@ h1 {
   font-size: 0.82rem;
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
+}
+
+.stat-hint {
+  font-size: 0.72rem;
+  color: var(--text-muted);
 }
 
 .progress-track {
@@ -307,9 +171,9 @@ h1 {
 /* Main Workspace */
 .workspace {
   display: grid;
-  grid-template-columns: 1fr 340px;
+  grid-template-columns: minmax(0, 1fr) 320px;
   gap: 16px;
-  align-items: start;
+  align-items: stretch;
 }
 
 @media (max-width: 1180px) {
@@ -322,17 +186,18 @@ h1 {
   background: var(--bg-surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  padding: 16px 18px;
+  padding: 16px;
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   gap: 14px;
-  min-width: 0;
+  min-inline-size: 0;
 }
 
 .legend {
   display: flex;
   flex-wrap: wrap;
-  gap: 14px;
+  gap: 10px 14px;
   font-size: 0.82rem;
   color: var(--text-muted);
 }
@@ -376,13 +241,23 @@ h1 {
   color: var(--warn);
 }
 
-.keyboard-scroll {
-  overflow-x: auto;
-  padding: 8px 4px 12px;
+.swatch-hw {
+  background: color-mix(in oklab, var(--bg-elevated) 70%, var(--key-bg));
+  border-style: dashed;
+  border-color: color-mix(in oklab, var(--text-muted) 65%, var(--key-border));
 }
 
-/* Keyboard Chassis */
+.keyboard-scroll {
+  display: flex;
+  overflow-x: auto;
+  padding: 8px 2px 12px;
+}
+
+/* Keyboard Chassis（預設 TKL 在 1280px 版心內居中不捲動） */
 .keyboard-board {
+  --u: 42px;
+  --gap: 5px;
+  margin-inline: auto;
   display: inline-flex;
   gap: 16px;
   padding: 14px;
@@ -390,6 +265,28 @@ h1 {
   background: var(--bg-elevated);
   border: 1px solid var(--border);
   user-select: none;
+  flex-shrink: 0;
+}
+
+/* 100% 全尺寸在 1280px 桌機版心內完整呈現不溢位 */
+.workspace:has(.layout-full) .keyboard-board {
+  --u: 35px;
+  --gap: 4px;
+  gap: 12px;
+  padding: 12px;
+}
+
+.layout-full .keycap {
+  padding: 4px 2px;
+}
+
+.layout-full .key-label {
+  font-size: 9.8px;
+  letter-spacing: -0.03em;
+}
+
+.layout-full .key-sub {
+  font-size: 8.5px;
 }
 
 .kb-section {
@@ -433,7 +330,7 @@ h1 {
   margin-top: calc(var(--u) + var(--gap));
 }
 
-/* Keycap */
+/* Keycap（修正 Home 截斷） */
 .keycap {
   position: relative;
   width: calc(var(--w, 1) * var(--u) + (var(--w, 1) - 1) * var(--gap));
@@ -444,7 +341,7 @@ h1 {
   border: 1px solid var(--key-border);
   border-radius: var(--radius-key);
   box-shadow: 0 3px 0 0 var(--key-shadow);
-  padding: 4px 6px;
+  padding: 4px 4px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -465,6 +362,8 @@ h1 {
 }
 
 .key-label {
+  font-size: 10.5px;
+  letter-spacing: -0.02em;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -474,6 +373,7 @@ h1 {
   font-size: 9.5px;
   color: var(--text-muted);
   font-weight: 500;
+  white-space: nowrap;
 }
 
 .key-badge {
@@ -519,15 +419,16 @@ h1 {
   color: var(--accent);
 }
 
+/* 硬體專屬鍵（移除 opacity 與重複 HW badge，避免覆蓋副標） */
 .keycap.is-hardware-only {
+  background: color-mix(in oklab, var(--bg-elevated) 70%, var(--key-bg));
   border-style: dashed;
-  opacity: 0.78;
+  border-color: color-mix(in oklab, var(--text-muted) 65%, var(--key-border));
+  box-shadow: 0 2px 0 0 color-mix(in oklab, var(--key-shadow) 65%, transparent);
 }
 
 .keycap.is-hardware-only .key-badge::after {
-  content: "HW";
-  font-size: 8.5px;
-  color: var(--text-muted);
+  content: none;
 }
 
 .hardware-note {
@@ -547,13 +448,15 @@ h1 {
   padding: 1px 5px;
   border-radius: 4px;
   border: 1px solid var(--border);
+  color: var(--text-main);
 }
 
-/* Diagnostics Sidebar */
+/* Diagnostics Sidebar（等高對齊左欄） */
 .diagnostics-panel {
   display: flex;
   flex-direction: column;
   gap: 16px;
+  min-inline-size: 0;
 }
 
 .panel-box {
@@ -566,10 +469,16 @@ h1 {
   gap: 10px;
 }
 
+.panel-box:last-child {
+  flex: 1;
+  min-block-size: 0;
+}
+
 .panel-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
 }
 
 .panel-header h2 {
@@ -618,8 +527,10 @@ h1 {
 }
 
 .log-table-wrap {
-  max-height: 300px;
-  overflow-y: auto;
+  flex: 1;
+  min-block-size: 180px;
+  max-block-size: 360px;
+  overflow: auto;
   border: 1px solid var(--border);
   border-radius: 6px;
 }
@@ -644,6 +555,7 @@ h1 {
   background: var(--bg-elevated);
   font-weight: 600;
   color: var(--text-muted);
+  white-space: nowrap;
 }
 
 .log-table tr:last-child td {
@@ -659,6 +571,65 @@ h1 {
   color: var(--text-muted);
   font-size: 0.82rem;
   line-height: 1.45;
+}
+
+@media (max-width: 960px) {
+  .scroll-hint {
+    display: block;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .controls-bar {
+    padding: 10px 12px;
+  }
+
+  .controls {
+    gap: 8px;
+  }
+
+  .control-group {
+    inline-size: 100%;
+  }
+
+  .control-group select {
+    flex: 1;
+    min-inline-size: 0;
+  }
+
+  .btn-secondary {
+    margin-inline-start: 0;
+    flex: 1;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .stat-card {
+    padding: 10px 12px;
+  }
+
+  .stat-label {
+    font-size: 0.74rem;
+  }
+
+  .stat-value-row strong {
+    font-size: 1.25rem;
+  }
+
+  .stat-total {
+    font-size: 0.75rem;
+  }
+
+  .keyboard-panel {
+    padding: 12px;
+  }
 }
 
 /* Forced Colors Mode (Windows High Contrast) */

@@ -9,27 +9,80 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
-  <title>KeyCheck — 鍵盤清潔與按鍵診斷測試台</title>
+  <meta name="theme-color" content="#0969da">
+  <title>KeyCheck — 鍵盤清潔與按鍵診斷測試台｜hakobo</title>
+  <meta name="description" content="hakobo（箱子工房）零依賴網頁鍵盤測試工具：支援清潔後按鍵觸發檢測、疑似連擊 (< 60ms) 偵測、NKRO 多鍵無衝與 60%～100% 配列圖鑑。">
+  <link rel="canonical" href="https://keycheck.hakobo.dev/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="hakobo · KeyCheck">
+  <meta property="og:title" content="KeyCheck — 鍵盤清潔與按鍵診斷測試台">
+  <meta property="og:description" content="零依賴網頁鍵盤診斷測試工具，即時排查按鍵失靈、連擊 (Chatter) 與多鍵無衝 (NKRO)。">
+  <meta property="og:url" content="https://keycheck.hakobo.dev/">
+  <meta property="og:image" content="https://keycheck.hakobo.dev/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="KeyCheck — 鍵盤清潔與按鍵診斷測試台">
+  <meta name="twitter:description" content="清潔後按鍵觸發、連擊偵測與多鍵無衝即時檢測，搭配配列與外觀圖鑑。">
+  <meta name="twitter:image" content="https://keycheck.hakobo.dev/assets/og-image.png">
+
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32x32.png">
+  <link rel="icon" href="./assets/favicon.ico" sizes="16x16 32x32">
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+  <link rel="manifest" href="./site.webmanifest">
+
+  <!-- 防 FOUC：必須位於所有樣式表之前同步套用主題 -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('hakobo-keycheck-theme');
+        if (t === 'light' || t === 'dark') {
+          document.documentElement.setAttribute('data-theme', t);
+          var m = document.querySelector('meta[name="color-scheme"]');
+          if (m) m.setAttribute('content', t);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="./shared.css">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
   <div class="app-shell">
     <header class="topbar">
       <div class="brand">
-        <div class="brand-badge" aria-hidden="true">⌨️</div>
-        <div>
+        <a href="./index.html" class="brand-badge" aria-label="KeyCheck 首頁">
+          <img src="./assets/icon.svg" width="38" height="38" alt="" aria-hidden="true" class="brand-logo">
+        </a>
+        <div class="brand-copy">
+          <span class="brand-eyebrow">hakobo · 箱子工房</span>
           <h1>KeyCheck 鍵盤診斷測試台</h1>
           <p class="subtitle">清潔後按鍵觸發、連擊 (Chatter) 與多鍵無衝 (NKRO) 即時檢測</p>
         </div>
       </div>
 
-      <div class="controls" role="toolbar" aria-label="測試台設定">
+      <div class="topbar-nav">
+        <nav class="page-tabs" aria-label="頁面切換">
+          <a href="./index.html" class="page-tab" aria-current="page">診斷測試台</a>
+          <a href="./guide.html" class="page-tab">配列與外觀圖鑑</a>
+        </nav>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="切換色彩主題">
+          <span class="theme-toggle-text">系統</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="controls-bar" role="toolbar" aria-label="測試台設定">
+      <div class="controls">
         <label class="control-group">
           <span class="control-label">鍵盤配置</span>
           <select id="layout-select" aria-label="選擇鍵盤配置">
             <option value="full">100% 全尺寸 (104 鍵)</option>
-            <option value="tkl" selected>80% TKL (87 鍵 / 右下 Fn・Menu)</option>
-            <option value="75">75% 緊湊 (84 鍵 / 右下含 Fn)</option>
+            <option value="tkl" selected>80% TKL (87 鍵，可測 86 鍵・含 Fn 硬體鍵)</option>
+            <option value="75">75% 緊湊 (84 鍵，可測 83 鍵・含 Fn 硬體鍵)</option>
             <option value="60">60% 緊湊 (61 鍵)</option>
           </select>
         </label>
@@ -47,20 +100,17 @@
         <button type="button" id="reset-btn" class="btn-secondary">
           <span aria-hidden="true">↺</span> 重置測試
         </button>
-
-        <a href="./guide.html" class="btn-secondary nav-guide-link" title="檢視各式鍵盤照片、按鍵數比例與外觀設計風格對照圖鑑">
-          <span>配列與外觀圖鑑</span>
-        </a>
       </div>
-    </header>
+    </div>
 
     <section class="stats-grid" aria-label="即時測試統計">
       <div class="stat-card">
         <span class="stat-label">測試完成度</span>
         <div class="stat-value-row">
           <strong id="tested-count">0</strong>
-          <span class="stat-total">/ <span id="total-count">104</span> 鍵</span>
+          <span class="stat-total">/ <span id="total-count">86</span> 鍵</span>
         </div>
+        <span class="stat-hint">不含硬體專屬 Fn 鍵</span>
         <div class="progress-track" aria-hidden="true">
           <div id="tested-progress" class="progress-fill" style="width: 0%"></div>
         </div>
@@ -78,7 +128,7 @@
         <span class="stat-label">疑似連擊 / 異常 (&lt; 60ms)</span>
         <div class="stat-value-row">
           <strong id="chatter-count">0</strong>
-          <span class="stat-total" id="chatter-status">目前正常</span>
+          <span class="stat-total" id="chatter-status" role="status" aria-live="polite">目前正常</span>
         </div>
       </div>
 
@@ -98,16 +148,18 @@
           <span class="legend-item"><span class="legend-swatch swatch-active" aria-hidden="true">⚡</span> 正在按下</span>
           <span class="legend-item"><span class="legend-swatch swatch-tested" aria-hidden="true">✓</span> 已通過觸發</span>
           <span class="legend-item"><span class="legend-swatch swatch-chatter" aria-hidden="true">!</span> 疑似連擊 (&lt; 60ms)</span>
+          <span class="legend-item"><span class="legend-swatch swatch-hw" aria-hidden="true"></span> 硬體鍵</span>
         </div>
 
-        <div class="keyboard-scroll">
-          <div id="keyboard-container" class="keyboard-board layout-full" role="region" aria-label="鍵盤按鍵分佈圖"></div>
+        <p class="scroll-hint" aria-hidden="true">← 左右滑動檢視完整鍵盤配置 →</p>
+        <div class="keyboard-scroll scroll-fade-x">
+          <div id="keyboard-container" class="keyboard-board layout-tkl" role="region" aria-label="鍵盤按鍵分佈圖"></div>
         </div>
 
         <p class="hardware-note">
           <strong>清潔檢測小提示：</strong>
           請依序按壓每顆按鍵；若某顆按鍵按下去沒有變為「<span aria-hidden="true">✓</span> 已通過」，代表該軸體或焊點可能無反應。
-          注意：筆電的 <code>Fn</code> 鍵由硬體層處理，<code>Win/Meta</code> 與系統快捷鍵（如 <code>Ctrl+W</code>、<code>Alt+Tab</code>）受瀏覽器安全限制可能觸發系統功能。<code>PrintScreen</code> 部分瀏覽器僅會在放開時偵測。
+          虛線外框的 <code>Fn</code> 鍵由鍵盤硬體層處理，不會計入可測總鍵數；<code>Win/Meta</code> 與系統快捷鍵（如 <code>Ctrl+W</code>、<code>Alt+Tab</code>）受瀏覽器安全限制可能觸發系統功能。<code>PrintScreen</code> 部分瀏覽器僅會在放開時偵測。
         </p>
       </section>
 
@@ -127,14 +179,15 @@
             <h2>即時事件紀錄</h2>
             <button type="button" id="clear-log-btn" class="btn-ghost">清除日誌</button>
           </div>
-          <div class="log-table-wrap">
+          <div class="log-table-wrap" tabindex="0" role="region" aria-label="即時事件紀錄表">
             <table class="log-table">
+              <caption class="visually-hidden">即時按鍵事件與連擊間隔紀錄表</caption>
               <thead>
                 <tr>
-                  <th>Code</th>
-                  <th>Key</th>
-                  <th>按壓時長</th>
-                  <th>連擊間隔</th>
+                  <th scope="col">Code</th>
+                  <th scope="col">Key</th>
+                  <th scope="col">按壓時長</th>
+                  <th scope="col">連擊間隔</th>
                 </tr>
               </thead>
               <tbody id="event-log-body">
@@ -147,8 +200,22 @@
         </div>
       </aside>
     </main>
+
+    <footer class="site-footer">
+      <div class="footer-brand">
+        <span class="footer-dot" aria-hidden="true"></span>
+        <span>hakobo（箱子工房） · © <span id="footer-year">2026</span> xx8897</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://fincert.hakobo.dev" target="_blank" rel="noopener noreferrer">姊妹站：FinCert</a>
+        <a href="mailto:studio@hakobo.dev">studio@hakobo.dev</a>
+        <a href="https://github.com/xx8897/keycheck-keyboard-tester" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="./LICENSE">Apache 2.0 授權</a>
+      </div>
+    </footer>
   </div>
 
+  <script type="module" src="./shared.js"></script>
   <script type="module" src="./app.js"></script>
 </body>
 </html>
