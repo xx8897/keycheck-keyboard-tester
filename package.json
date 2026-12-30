@@ -5,11 +5,13 @@
   "type": "module",
   "author": "xx8897",
   "license": "Apache-2.0",
+  "homepage": "https://keycheck.hakobo.dev/",
   "repository": {
     "type": "git",
     "url": "https://github.com/xx8897/keycheck-keyboard-tester.git"
   },
   "scripts": {
-    "check": "node --check app.js && node --check keyboard-layouts.js && node --check guide.js"
+    "check": "node --check site-config.js && node --check shared.js && node --check app.js && node --check keyboard-layouts.js && node --check guide.js",
+    "test": "node --test tests/*.test.mjs"
   }
 }
