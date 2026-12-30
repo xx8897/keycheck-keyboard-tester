@@ -6,7 +6,19 @@
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { SITE_CONFIG, isProductionHost } from '../site-config.js';
+
+const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const readText = (relPath) => fs.readFileSync(path.join(ROOT_DIR, relPath), 'utf8');
+const readBytes = (relPath) => fs.readFileSync(path.join(ROOT_DIR, relPath));
+
+function readPngSize(buf) {
+  assert.deepEqual([...buf.subarray(0, 8)], [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+  return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) };
+}
 
 test('SITE_CONFIG contains required hakobo brand fields', () => {
   assert.equal(SITE_CONFIG.brandName, 'hakobo');
@@ -27,4 +39,51 @@ test('isProductionHost only returns true for exact prodHost', () => {
   assert.equal(isProductionHost('keycheck-keyboard-tester.vercel.app'), false);
   assert.equal(isProductionHost('localhost'), false);
   assert.equal(isProductionHost(''), false);
+});
+
+test('assets/icon.svg matches hakobo keycap family geometry contract', () => {
+  const svg = readText('assets/icon.svg');
+  assert.match(svg, /viewBox="0 0 64 64"/);
+  assert.match(svg, /#0969da/i);
+  assert.match(svg, /#fbbf24/i);
+  assert.match(svg, /#ffffff/i);
+  assert.doesNotMatch(svg, /<image\b/i);
+});
+
+test('raster favicon suite and og-image have valid headers and dimensions', () => {
+  const f32 = readBytes('assets/favicon-32x32.png');
+  assert.ok(f32.length > 0);
+  assert.deepEqual(readPngSize(f32), { width: 32, height: 32 });
+
+  const apple = readBytes('assets/apple-touch-icon.png');
+  assert.ok(apple.length > 0);
+  assert.deepEqual(readPngSize(apple), { width: 180, height: 180 });
+
+  const og = readBytes('assets/og-image.png');
+  assert.ok(og.length > 0);
+  assert.deepEqual(readPngSize(og), { width: 1200, height: 630 });
+
+  const ico = readBytes('assets/favicon.ico');
+  assert.ok(ico.length > 22);
+  assert.equal(ico.readUInt16LE(0), 0); // reserved
+  assert.equal(ico.readUInt16LE(2), 1); // type = icon
+  assert.equal(ico.readUInt16LE(4), 2); // 2 images (16x16 & 32x32)
+  assert.equal(ico.readUInt8(6), 16);
+  assert.equal(ico.readUInt8(7), 16);
+  assert.equal(ico.readUInt8(22), 32);
+  assert.equal(ico.readUInt8(23), 32);
+});
+
+test('site.webmanifest is valid JSON and references existing icons', () => {
+  const manifest = JSON.parse(readText('site.webmanifest'));
+  assert.ok(manifest.name && manifest.name.includes('KeyCheck'));
+  assert.ok(manifest.short_name);
+  assert.equal(manifest.theme_color, '#0969da');
+  assert.equal(manifest.background_color, '#f3f5f8');
+  assert.equal(manifest.display, 'standalone');
+  assert.ok(Array.isArray(manifest.icons) && manifest.icons.length >= 2);
+  for (const icon of manifest.icons) {
+    const iconPath = path.join(ROOT_DIR, icon.src);
+    assert.ok(fs.existsSync(iconPath), `Missing manifest icon: ${icon.src}`);
+  }
 });

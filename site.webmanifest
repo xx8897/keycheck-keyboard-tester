@@ -1,0 +1,28 @@
+{
+  "name": "KeyCheck — 鍵盤診斷與配列圖鑑",
+  "short_name": "KeyCheck",
+  "description": "hakobo（箱子工房）零依賴網頁鍵盤按鍵診斷測試、連擊偵測、NKRO 與配列外觀圖鑑工具。",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f3f5f8",
+  "theme_color": "#0969da",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/favicon-32x32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "./assets/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
