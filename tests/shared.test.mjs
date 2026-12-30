@@ -302,6 +302,8 @@ test('guide.html preserves all guide.js IDs and applies A4/A5/A6 upgrades', () =
   assert.doesNotMatch(html, /id="lightbox-img"[^>]*\bsrc=""/);
   assert.ok(html.includes('<caption'));
   assert.match(html, /class="table-wrap[^"]*"[^>]*tabindex="0"[^>]*role="region"/);
+  assert.doesNotMatch(html, /class="[^"]*\btable-wrap\b[^"]*\bscroll-fade-x\b[^"]*"/);
+  assert.doesNotMatch(html, /class="[^"]*\bscroll-fade-x\b[^"]*\btable-wrap\b[^"]*"/);
 });
 
 test('shared.css, styles.css, and guide.css satisfy token, scrollbar, and view-transition rules', () => {
@@ -325,6 +327,13 @@ test('shared.css, styles.css, and guide.css satisfy token, scrollbar, and view-t
   assert.ok(stylesCss.includes('.workspace:has(.layout-full) .keyboard-board'));
   assert.ok(guideCss.includes('overscroll-behavior: contain'));
   assert.ok(guideCss.includes('border-collapse: separate'));
+
+  // @property rules must be declared at top level, outside @supports
+  const supportsIdx = sharedCss.indexOf('@supports (animation-timeline: scroll())');
+  const propStartIdx = sharedCss.indexOf('@property --fade-start');
+  const propEndIdx = sharedCss.indexOf('@property --fade-end');
+  assert.ok(supportsIdx > 0 && propStartIdx >= 0 && propStartIdx < supportsIdx);
+  assert.ok(propEndIdx >= 0 && propEndIdx < supportsIdx);
 });
 
 test('guide.js includes dialog fallback cleanup and accessible row headers with nbsp units', () => {

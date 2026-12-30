@@ -405,20 +405,20 @@ h1 {
   background: var(--accent-soft);
 }
 
-/* 捲動漸層邊緣提示（僅於支援 scroll-driven animation 的瀏覽器啟用，避免舊引擎異常裁切） */
+/* 捲動漸層邊緣提示（@property 須宣告於頂層；mask 與 scroll-driven animation 僅於支援時啟用） */
+@property --fade-start {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --fade-end {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
 @supports (animation-timeline: scroll()) {
-  @property --fade-start {
-    syntax: "<length>";
-    inherits: false;
-    initial-value: 0px;
-  }
-
-  @property --fade-end {
-    syntax: "<length>";
-    inherits: false;
-    initial-value: 0px;
-  }
-
   @keyframes scroll-fade-edges {
     0% {
       --fade-start: 0px;
