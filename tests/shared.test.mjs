@@ -336,3 +336,60 @@ test('guide.js includes dialog fallback cleanup and accessible row headers with 
   assert.ok(guideJs.includes('<th scope="row">'));
   assert.ok(guideJs.includes('\\u00a0'));
 });
+
+test('robots.txt blocks AI scrapers and references sitemap', () => {
+  const robots = readText('robots.txt');
+  assert.ok(robots.includes(`Sitemap: https://${SITE_CONFIG.prodHost}/sitemap.xml`));
+  for (const bot of ['GPTBot', 'ClaudeBot', 'anthropic-ai', 'CCBot', 'Bytespider', 'Diffbot', 'omgili']) {
+    assert.ok(robots.includes(`User-agent: ${bot}`), `robots.txt missing ${bot}`);
+  }
+});
+
+test('sitemap.xml contains canonical HTTPS URLs for both pages', () => {
+  const sitemap = readText('sitemap.xml');
+  assert.ok(sitemap.includes(`<loc>${SITE_CONFIG.prodOrigin}/</loc>`));
+  assert.ok(sitemap.includes(`<loc>${SITE_CONFIG.prodOrigin}/guide.html</loc>`));
+});
+
+test('vercel.json is valid JSON with cleanUrls false, security headers, and preview noindex', () => {
+  const config = JSON.parse(readText('vercel.json'));
+  assert.equal(config.cleanUrls, false);
+  assert.ok(Array.isArray(config.headers) && config.headers.length >= 2);
+
+  const allHeaderPairs = config.headers.flatMap((rule) => rule.headers || []);
+  const hasHeader = (key, valIncludes) =>
+    allHeaderPairs.some(
+      (h) => h.key.toLowerCase() === key.toLowerCase() && h.value.includes(valIncludes)
+    );
+
+  assert.ok(hasHeader('X-Content-Type-Options', 'nosniff'));
+  assert.ok(hasHeader('Referrer-Policy', 'strict-origin-when-cross-origin'));
+
+  const noindexRule = config.headers.find((rule) =>
+    (rule.headers || []).some(
+      (h) => h.key === 'X-Robots-Tag' && h.value === 'noindex, nofollow, noarchive'
+    )
+  );
+  assert.ok(noindexRule, 'vercel.json missing X-Robots-Tag noindex rule');
+  assert.ok(Array.isArray(noindexRule.has) && noindexRule.has.length > 0);
+  const hostCondition = noindexRule.has.find((cond) => cond.type === 'host');
+  assert.ok(hostCondition && typeof hostCondition.value === 'string');
+  // Verify the host regex matches preview and vercel.app hosts, not prodHost
+  const hostRe = new RegExp(hostCondition.value);
+  assert.equal(hostRe.test(SITE_CONFIG.previewHost), true);
+  assert.equal(hostRe.test('keycheck-keyboard-tester.vercel.app'), true);
+  assert.equal(hostRe.test(SITE_CONFIG.prodHost), false);
+});
+
+test('README.md documents hakobo brand, new domains, sister site, scripts, and branches', () => {
+  const readme = readText('README.md');
+  assert.ok(readme.includes('hakobo'));
+  assert.ok(readme.includes(SITE_CONFIG.prodHost));
+  assert.ok(readme.includes(SITE_CONFIG.previewHost));
+  assert.ok(readme.includes('fincert.hakobo.dev'));
+  assert.ok(readme.includes('npm run check'));
+  assert.ok(readme.includes('npm test'));
+  assert.ok(readme.includes('dev'));
+  assert.ok(readme.includes('main'));
+  assert.ok(readme.includes('Apache License 2.0'));
+});

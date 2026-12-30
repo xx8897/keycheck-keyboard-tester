@@ -1,0 +1,26 @@
+User-agent: *
+Allow: /
+
+# 封鎖常見 AI 訓練與批量資料爬蟲
+User-agent: GPTBot
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+User-agent: Diffbot
+Disallow: /
+
+User-agent: omgili
+Disallow: /
+
+Sitemap: https://keycheck.hakobo.dev/sitemap.xml
