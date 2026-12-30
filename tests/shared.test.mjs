@@ -87,3 +87,115 @@ test('site.webmanifest is valid JSON and references existing icons', () => {
     assert.ok(fs.existsSync(iconPath), `Missing manifest icon: ${icon.src}`);
   }
 });
+
+test('shared.js theme helpers handle valid values, invalid values, and SecurityError', async () => {
+  const {
+    THEME_STORAGE_KEY,
+    THEME_CYCLE,
+    readStoredTheme,
+    writeStoredTheme,
+    nextTheme,
+    applyTheme,
+  } = await import('../shared.js');
+
+  assert.equal(THEME_STORAGE_KEY, 'hakobo-keycheck-theme');
+  assert.deepEqual(THEME_CYCLE, ['system', 'light', 'dark']);
+
+  assert.equal(readStoredTheme({ getItem: () => 'light' }), 'light');
+  assert.equal(readStoredTheme({ getItem: () => 'dark' }), 'dark');
+  assert.equal(readStoredTheme({ getItem: () => 'system' }), 'system');
+  assert.equal(readStoredTheme({ getItem: () => 'sepia' }), 'system');
+  assert.equal(readStoredTheme({ getItem: () => null }), 'system');
+  assert.equal(readStoredTheme(null), 'system');
+  assert.equal(
+    readStoredTheme({
+      getItem: () => {
+        const err = new Error('blocked');
+        err.name = 'SecurityError';
+        throw err;
+      },
+    }),
+    'system'
+  );
+
+  const calls = [];
+  const memStorage = {
+    setItem: (k, v) => calls.push(['set', k, v]),
+    removeItem: (k) => calls.push(['remove', k]),
+  };
+  writeStoredTheme('dark', memStorage);
+  writeStoredTheme('light', memStorage);
+  writeStoredTheme('system', memStorage);
+  assert.deepEqual(calls, [
+    ['set', THEME_STORAGE_KEY, 'dark'],
+    ['set', THEME_STORAGE_KEY, 'light'],
+    ['remove', THEME_STORAGE_KEY],
+  ]);
+
+  assert.doesNotThrow(() =>
+    writeStoredTheme('dark', {
+      setItem: () => {
+        throw new Error('SecurityError');
+      },
+      removeItem: () => {
+        throw new Error('SecurityError');
+      },
+    })
+  );
+
+  assert.equal(nextTheme('system'), 'light');
+  assert.equal(nextTheme('light'), 'dark');
+  assert.equal(nextTheme('dark'), 'system');
+  assert.equal(nextTheme('unknown'), 'light');
+
+  // applyTheme updates both data-theme attribute and color-scheme meta content
+  const attrs = new Map();
+  const fakeRoot = {
+    dataset: {},
+    setAttribute(name, val) {
+      attrs.set(name, val);
+      if (name === 'data-theme') this.dataset.theme = val;
+    },
+    removeAttribute(name) {
+      attrs.delete(name);
+      if (name === 'data-theme') delete this.dataset.theme;
+    },
+  };
+  const metaAttrs = new Map();
+  const fakeMeta = {
+    setAttribute(name, val) {
+      metaAttrs.set(name, val);
+    },
+  };
+
+  applyTheme('dark', fakeRoot, fakeMeta);
+  assert.equal(fakeRoot.dataset.theme, 'dark');
+  assert.equal(metaAttrs.get('content'), 'dark');
+
+  applyTheme('light', fakeRoot, fakeMeta);
+  assert.equal(fakeRoot.dataset.theme, 'light');
+  assert.equal(metaAttrs.get('content'), 'light');
+
+  applyTheme('system', fakeRoot, fakeMeta);
+  assert.equal(fakeRoot.dataset.theme, undefined);
+  assert.equal(metaAttrs.get('content'), 'light dark');
+});
+
+test('shouldBlockImageEvent only blocks IMG elements outside #event-log-body', async () => {
+  const { shouldBlockImageEvent } = await import('../shared.js');
+
+  assert.equal(shouldBlockImageEvent({ tagName: 'IMG', closest: () => null }), true);
+  assert.equal(shouldBlockImageEvent({ tagName: 'img', closest: () => null }), true);
+  assert.equal(
+    shouldBlockImageEvent({
+      tagName: 'IMG',
+      closest: (sel) => (sel === '#event-log-body' ? {} : null),
+    }),
+    false
+  );
+  assert.equal(shouldBlockImageEvent({ tagName: 'CODE', closest: () => null }), false);
+  assert.equal(shouldBlockImageEvent({ tagName: 'TD', closest: () => null }), false);
+  assert.equal(shouldBlockImageEvent({ tagName: 'BUTTON', closest: () => null }), false);
+  assert.equal(shouldBlockImageEvent({ tagName: 'SVG', closest: () => null }), false);
+  assert.equal(shouldBlockImageEvent(null), false);
+});
