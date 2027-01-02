@@ -16,8 +16,8 @@ export const SITE_CONFIG = Object.freeze({
   prodOrigin: 'https://keycheck.hakobo.dev',
   previewHost: 'dev-keycheck.hakobo.dev',
   contactEmail: 'studio@hakobo.dev',
-  sisterSiteUrl: 'https://fincert.hakobo.dev',
-  sisterSiteLabel: 'FinCert 金融證照刷題',
+  authorSiteUrl: 'https://hakobo.dev',
+  authorSiteLabel: 'hakobo.dev',
   gaMeasurementId: '',
   canary: 'keycheck-keyboard-tester-xx8897-patent-protected',
 });

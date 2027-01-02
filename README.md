@@ -4,7 +4,7 @@
 [![Brand](https://img.shields.io/badge/hakobo-箱子工房-0969da)](https://keycheck.hakobo.dev/)
 [![Hosted on Vercel](https://img.shields.io/badge/Hosted_on-Vercel-000000?logo=vercel)](https://keycheck.hakobo.dev/)
 
-隸屬於 **`hakobo`（箱子工房）** 工具站家族（姊妹站：[FinCert 金融證照刷題 `fincert.hakobo.dev`](https://fincert.hakobo.dev)）。零依賴、開箱即用的現代化網頁鍵盤工具，專為**鍵盤清潔後故障排查**、**機械軸連擊 (Chatter) 偵測**、**多鍵無衝 (NKRO)** 測試，以及 **鍵盤配列與外觀設計挑選**而設計。
+隸屬於 **`hakobo`（箱子工房）** 工具站家族（作者總頁與作品集：[hakobo.dev](https://hakobo.dev)）。零依賴、開箱即用的現代化網頁鍵盤工具，專為**鍵盤清潔後故障排查**、**機械軸連擊 (Chatter) 偵測**、**多鍵無衝 (NKRO)** 測試，以及 **鍵盤配列與外觀設計挑選**而設計。
 
 ## 🌐 網域與環境分流（`main` × `dev`）
 

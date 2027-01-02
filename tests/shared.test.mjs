@@ -25,7 +25,10 @@ test('SITE_CONFIG contains required hakobo brand fields', () => {
   assert.equal(SITE_CONFIG.brandZh, '箱子工房');
   assert.equal(SITE_CONFIG.productName, 'KeyCheck');
   assert.equal(SITE_CONFIG.contactEmail, 'studio@hakobo.dev');
-  assert.equal(SITE_CONFIG.sisterSiteUrl, 'https://fincert.hakobo.dev');
+  assert.equal(SITE_CONFIG.authorSiteUrl, 'https://hakobo.dev');
+  assert.equal(SITE_CONFIG.authorSiteLabel, 'hakobo.dev');
+  assert.equal('sisterSiteUrl' in SITE_CONFIG, false);
+  assert.equal('sisterSiteLabel' in SITE_CONFIG, false);
   assert.match(SITE_CONFIG.prodOrigin, /^https:\/\/[a-z0-9-]+\.hakobo\.dev$/);
   assert.equal(SITE_CONFIG.prodHost, new URL(SITE_CONFIG.prodOrigin).host);
   assert.equal(SITE_CONFIG.previewHost, `dev-${SITE_CONFIG.prodHost}`);
@@ -274,7 +277,8 @@ for (const page of ['index.html', 'guide.html']) {
     assert.ok(html.includes('class="site-footer"'));
     assert.ok(html.includes('hakobo'));
     assert.ok(html.includes('studio@hakobo.dev'));
-    assert.ok(html.includes('fincert.hakobo.dev'));
+    assert.ok(html.includes('https://hakobo.dev'));
+    assert.ok(!html.includes('fincert.hakobo.dev'), `${page} must not link to sister sites`);
   });
 }
 
@@ -390,12 +394,13 @@ test('vercel.json is valid JSON with cleanUrls false, security headers, and prev
   assert.equal(hostRe.test(SITE_CONFIG.prodHost), false);
 });
 
-test('README.md documents hakobo brand, new domains, sister site, scripts, and branches', () => {
+test('README.md documents hakobo brand, unidirectional author hub, new domains, scripts, and branches', () => {
   const readme = readText('README.md');
   assert.ok(readme.includes('hakobo'));
   assert.ok(readme.includes(SITE_CONFIG.prodHost));
   assert.ok(readme.includes(SITE_CONFIG.previewHost));
-  assert.ok(readme.includes('fincert.hakobo.dev'));
+  assert.ok(readme.includes('https://hakobo.dev'));
+  assert.ok(!readme.includes('fincert.hakobo.dev'), 'README.md must not link to sister sites');
   assert.ok(readme.includes('npm run check'));
   assert.ok(readme.includes('npm test'));
   assert.ok(readme.includes('dev'));
